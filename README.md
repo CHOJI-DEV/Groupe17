@@ -1,61 +1,26 @@
-<p align="center">
-  <img src="https://www.python.org/static/community_logos/python-logo.png" alt="Python Logo" width="120"/>
-</p>
 
-<h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=50&duration=4000&color=3776AB&center=true&vCenter=true&width=800&lines=CS27+Project:+Road+Trip+Budget+Calculator" alt="Typing SVG"/>
-</h1>
-
----
+# CS27 Project : Road Trip Budget Calculator
 
 ## Group Info
-**Members:**  
-- SOULAMA Ulrich  
-- DRABO Amine Farel Isao  
-- SAWADOGO Azaël Wend-Panga  
-- OUEDRAOGO Abdoulaye  
-- KERE H. Noeldinolippeu  
-- KOANDA Cheikib  
-- N'ZOMBIE Rodrigue  
+**Members:**
 
----
+* SOULAMA Ulrich
+* DRABO Amine Farel Isao
+* SAWADOGO Azaël Wend-Panga
+* OUEDRAOGO Abdoulaye
+* KERE H. Noeldinolippeu
+* KOANDA Cheikib
+* N'ZOMBIE Rodrigue
+
 
 ## Description
-We created a **console-based Python application** to calculate the budget for a student road trip.  
+We created a console application that calculates the budget for a student road trip.
+In this updated version, the program is written using Object-Oriented Programming (OOP) to make it more organized and professional.
 
-The program asks the user for key information such as:  
-- Destination  
-- Distance to be traveled  
-- Gas price per liter  
-- Food budget  
+The application asks the user for all trip details, such as the destination, number of travelers, distance, fuel consumption, gas price, food budget, accommodation cost, and misc expenses.
+It also checks the user’s inputs to avoid errors.
 
-It then calculates the **total cost of the trip** using basic arithmetic operations, strictly following the project requirements.  
-Finally, it displays a **clear summary** showing the total costs and the amount each participant needs to contribute.  
+After collecting the data, the program uses simple math operations inside class methods to calculate the fuel needed, fuel cost, food cost, and the total budget of the trip.
+It then displays a clear summary showing the full cost of the trip and how much each person has to pay.
 
-The application uses variables of different types (`int`, `float`, `str`, `bool`) and accepts multiple user inputs.  
-It respects all project constraints:  
-- No conditional statements  
-- No loops  
-- No functions  
-
-The console interface is **clear and user-friendly**.  
-
----
-
-## Features
-- Pure Python implementation  
-- Handles multiple user inputs  
-- Calculates total trip cost and individual contributions  
-- Strictly follows CS27 project rules  
-- Console interface with clear output  
-
----
-
-## How to Run
-1. Ensure **Python 3.x** is installed.  
-2. Clone or download this repository.  
-3. Open a terminal in the project folder.  
-4. Run the program:  
-```bash
-python main.py
-
+We used classes, objects, methods, input validation, and different data types (int, float, str, bool) to build the project according to the assignment requirements.

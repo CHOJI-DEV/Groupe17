@@ -1,69 +1,57 @@
+from vehicle import Vehicle
+from trip import Trip
+from costs import TripCosts
+from budget import BudgetCalculator
+from utils import clean_number, Color, clear
 
-print("=================================================")
-print("    STUDENT ROAD TRIP BUDGET CALCULATOR          ")
-print("=================================================")
-print("Please enter the trip details below.\n")
+clear()
 
-# --- 1. COLLECT DATA (INPUTS) ---
+print(Color.HEADER + "===============================================")
+print("        STUDENT ROAD TRIP CALCULATOR          ")
+print("===============================================" + Color.RESET)
 
-# STR (Strings)
+print(Color.BLUE + "\n--- Informations sur le voyage ---" + Color.RESET)
+destination = input("Destination du voyage : ")
+distance = clean_number(input("Distance totale (km) : "))
+days = int(clean_number(input("Durée (jours) : ")))
+num_people = int(clean_number(input("Nombre de voyageurs : ")))
 
-destination = input("1. What is the destination of the trip? : ")
-car = input("2. What is the car model used? : ")
+print(Color.BLUE + "\n--- Informations sur le véhicule ---" + Color.RESET)
+vehicle_model = input("Modèle de voiture : ")
+fuel_consumption = clean_number(input("Consommation (L/km) : "))
+vehicle = Vehicle(vehicle_model, fuel_consumption)
 
-# INT (Integers)
-num_people = int(input("3. Total number of travelers (including driver)? : "))
-days = int(input("4. Duration of the trip (in days)? : "))
+print(Color.BLUE + "\n--- Coûts du voyage ---" + Color.RESET)
+fuel_price = clean_number(input("Prix du litre de carburant (CFA) : "))
+food = clean_number(input("Nourriture par jour/personne : "))
+stay = clean_number(input("Logement par nuit/personne : "))
+misc = clean_number(input("Argent divers par jour/personne : "))
+costs = TripCosts(fuel_price, food, stay, misc)
 
-# FLOAT (Decimal numbers)
+toll = 0
+if input("Y a-t-il un péage ? (oui/non) : ").lower() == "oui":
+    toll = clean_number(input("Prix du péage : "))
 
-dist = float(input("5. Total distance round trip (km)? : "))
-consumption = float(input("6. Average car fuels consumption (L/100km)? : "))
-fuel_price = float(input("7. Price of fuel per liter (CFA)? : "))
+# Création du trip
+trip = Trip(destination, distance, days, num_people)
 
-food_budget = float(input("8. Food budgets per person per day (CFA)? : "))
-accommodation_total_cost = float(input("9. Total accommodation cost for the group (CFA)? : "))
-misc_money_total = float(input("10. Budget for misc/fun activities for the group (CFA)? : "))
+calculator = BudgetCalculator(trip, vehicle, costs, toll)
+result = calculator.calculate_total()
 
-# BOOL (Boolean)
-
-print("\nFor the next question, just press 'Enter' for NO, or type 'Yes' for YES.")
-toll_road = bool(input("11. Does the route include tolls? : "))
-
-
-# --- 2. PROCESS (CALCULATIONS) ---
-
-# Calculate fuel needed: (Distance * Consumption) / 100
-fuel_needed = (dist * consumption) / 100
-
-# Total fuel cost
-fuel_cost = fuel_needed * fuel_price
-
-# Total food cost: Price * Days * People
-total_food_cost = food_budget * days * num_people
-
-# Grand Total Cost (Fuel + Food + Accommodation + Misc)
-grand_total_cost = fuel_cost + total_food_cost + accommodation_total_cost + misc_money_total
-
-# Cost per person (Division)
-cost_per_person = grand_total_cost / num_people
-
-# --- 3. SUMMARY SCREEN (OUTPUT) ---
-
-print("\n\n")
-print("=================================================")
-print(f"        TRIP SUMMARY TO: {destination.upper()}")
-print("=================================================")
-print(f"Vehicle : {car}")
-print(f"Duration : {days} days | Travelers : {num_people}")
-print(f"Tolls Included : {toll_road}")
-print("-------------------------------------------------")
-print("ESTIMATED COST BREAKDOWN:")
-print(f"- Fuel ({fuel_needed} L)         : {fuel_cost:.2f} CFA")
-print(f"- Food (Total)           : {total_food_cost:.2f} CFA")
-print(f"- Stay & Misc            : {accommodation_total_cost + misc_money_total:.2f} CFA")
-print("-------------------------------------------------")
-print(f" GRAND TOTAL TRIP COST   : {grand_total_cost:.2f} CFA")
-print("=================================================")
-print(f" COST PER PERSON         : {cost_per_person:.2f} CFA ")
-print("=================================================")
+clear()
+print(Color.GREEN + "================== RÉCAPITULATIF ==================" + Color.RESET)
+print(f"Destination : {destination}")
+print(f"Véhicule : {vehicle_model}")
+print(f"Distance : {distance} km")
+print(f"Voyageurs : {num_people}")
+print("---------------------------------------------------")
+print(f"Carburant nécessaire : {result['fuel_needed']:.2f} L")
+print(f"Coût carburant : {result['fuel_cost']:.2f} CFA")
+print(f"Nourriture totale : {result['food_cost']:.2f} CFA")
+print(f"Logement : {result['stay_cost']:.2f} CFA")
+print(f"Divers : {result['misc_cost']:.2f} CFA")
+print(f"Péage : {result['toll_cost']:.2f} CFA")
+print("---------------------------------------------------")
+print(Color.YELLOW + f"💰 COÛT TOTAL : {result['total']:.2f} CFA" + Color.RESET)
+print(Color.YELLOW + f"💵 PAR PERSONNE : {result['per_person']:.2f} CFA" + Color.RESET)
+print("===================================================")
